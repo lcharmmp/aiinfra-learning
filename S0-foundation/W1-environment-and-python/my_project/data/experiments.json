@@ -1,0 +1,13 @@
+[
+  {
+    "name": "qw",
+    "model": "qw",
+    "learning_rate": 0.2,
+    "batch_size": 2,
+    "accuracy": 0.3,
+    "loss": 22.0,
+    "notes": "",
+    "experiment_id": "9e948e95",
+    "created_at": "2026-11-20T15:58:56"
+  }
+]

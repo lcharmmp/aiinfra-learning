@@ -18,9 +18,13 @@ class Experiment():
             created_at=None,
     ):
         #改了下，对照
-        self.name = name.strip()
-        self.model = model.strip()
-        self.notes = notes.strip()
+        try:
+            self.name = name.strip()
+            self.model = model.strip()
+            self.notes = notes.strip()
+        #可以在此看‘from exc’会在你raise的报错前呈现原始报错
+        except (AttributeError,ValueError, TypeError) as exc:
+            raise ValidationError(f'字符串问题：{exc}') from exc
 
         try:
             self.learning_rate = float(learning_rate)

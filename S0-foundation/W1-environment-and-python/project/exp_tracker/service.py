@@ -110,7 +110,7 @@ class ExperimentService:
         return {
             "count": len(experiments),
             "best_accuracy": best.accuracy,
-            "best_experiment": best.name,
+            "best_experiment": best.experiment_id,
             "average_loss": average_loss,
             "models": models,
         }
