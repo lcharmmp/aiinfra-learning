@@ -1,0 +1,35 @@
+[
+  {
+    "name": "qw",
+    "model": "qw",
+    "learning_rate": 0.2,
+    "batch_size": 2,
+    "accuracy": 0.3,
+    "loss": 22.0,
+    "notes": "",
+    "experiment_id": "9e948e95",
+    "created_at": "2026-11-20T15:58:56"
+  },
+  {
+    "name": "2",
+    "model": "2",
+    "learning_rate": 0.2,
+    "batch_size": 2,
+    "accuracy": 0.2,
+    "loss": 2.0,
+    "notes": "",
+    "experiment_id": "26b342ba",
+    "created_at": "2026-11-29T16:47:32"
+  },
+  {
+    "name": "2",
+    "model": "3",
+    "learning_rate": 0.3,
+    "batch_size": 3,
+    "accuracy": 0.3,
+    "loss": 3.0,
+    "notes": "",
+    "experiment_id": "61997205",
+    "created_at": "2026-11-29T16:50:24"
+  }
+]

@@ -1,0 +1,9 @@
+# W2 运行时仍然只使用 Python 标准库：
+# dataclasses / typing / logging / argparse / json / pathlib / unittest
+#
+# Day 2 的类型检查工具是可选的开发依赖。
+# 安装方式（在 project/ 目录、已激活虚拟环境时）：
+#   python -m pip install mypy
+#
+# 如果要锁定开发依赖，可以取消注释：
+# mypy>=1.10
