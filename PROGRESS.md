@@ -23,8 +23,8 @@
 | 周次 | 日期 | 主题 | 状态 |
 |---|---|---|---|
 | W1 | 2026-11-16 — 11-22 | SSH / tmux / Git / Python 类、模块、异常 | ☐ |
-| W2 | 2026-11-23 — 11-29 | Python 工程化：迭代器/生成器、装饰器、上下文管理器、dataclass、类型标注、日志、argparse | ☐ |
-| W3 | 2026-11-30 — 12-06 | Linux 深化 + PyTorch 基础（Tensor/autograd/Dataset/DataLoader） | ☐ |
+| W2 | 2026-11-23 — 11-29 | Python 工程化：迭代器/生成器、装饰器、上下文管理器、dataclass、类型标注、日志、argparse | ◐ 基本完成（argparse 跳过） |
+| W3 | 2026-11-30 — 12-06 | Linux 深化 + PyTorch 基础（Tensor/autograd/Dataset/DataLoader） | ☐ 进行中 |
 | W4 | 2026-12-07 — 12-13 | PyTorch 训练循环手写 + 小数据集完整训练 | ☐ |
 | W5 | 2026-12-14 — 12-20 | Transformer 手写（Attention/MHA/位置编码/LayerNorm/残差） | ☐ |
 | W6 | 2026-12-21 — 12-27 | 推理基础（自回归、采样、KV Cache 手算）+ 总复盘 | ☐ |
@@ -100,7 +100,147 @@
 
 ---
 
-## 五、每周复盘记录
+## 五、W2 每日进度
+
+### 2026-11-23 周一 · Day 1
+
+- [ ] 修好 W1 测试相对导入
+- [ ] 修好 `service.summary()` 的 `best.id`
+- [ ] `Experiment` 改成 dataclass
+- [ ] `Summary` 使用 frozen dataclass
+- [ ] 测试全绿
+
+### 2026-11-24 周二 · Day 2
+
+- [ ] 类型标注基础/容器/`X | None`
+- [ ] `Protocol` 描述 store 接口
+- [ ] 安装并运行 mypy
+- [ ] 主要模块标注完成
+
+### 2026-11-25 周三 · Day 3
+
+- [ ] `timed` / `log_calls` 装饰器
+- [ ] `functools.wraps`
+- [ ] 参数化 `retry`
+- [ ] service 至少两处 `@timed`
+
+### 2026-11-26 周四 · Day 4
+
+- [ ] `with` / `__enter__` / `__exit__`
+- [ ] `@contextmanager`
+- [ ] `atomic_write`
+- [ ] storage 使用 `atomic_write`
+
+### 2026-11-27 周五 · Day 5
+
+- [ ] 生成器函数/表达式/`yield from`
+- [ ] JSONL 流式读取
+- [ ] `iter_all()` / `iter_experiments()`
+- [ ] CLI list 用生成器
+
+### 2026-11-28 周六 · Day 6
+
+- [ ] logging 配置/级别/`logger.exception`
+- [ ] `--verbose` 输出 DEBUG
+- [ ] argparse 子命令 `add/list/find/delete/summary`
+- [ ] CLI 测试
+
+### 2026-11-29 周日 · Day 7
+
+- [ ] 全部测试 + mypy
+- [ ] 按 W2 出口标准自测
+- [ ] README 更新
+- [ ] 打 `v0.2.0` tag
+- [ ] 周总结定稿
+
+---
+
+## 六、W2 出口标准
+
+- [ ] `Experiment` 是 dataclass，字段有类型标注，`__post_init__` 做校验
+- [ ] `Summary` 是 frozen dataclass
+- [ ] 公开函数/方法有类型标注，mypy 无 error（例外记录原因）
+- [ ] `@timed` 至少用在两个 service 方法上
+- [ ] `atomic_write` 被 storage 真实使用
+- [ ] `iter_all()` 被 service/CLI 真实使用
+- [ ] logging 替换内部 `print`，`--verbose` 能输出 DEBUG
+- [ ] argparse 子命令 `add/list/find/delete/summary` 都能用
+- [ ] 测试全绿（至少 34 个）
+- [ ] README 更新
+
+---
+
+## 七、W3 每日进度
+
+### 2026-11-30 周一 · Day 1
+
+- [ ] 跑通 `scripts/linux_probe.sh`
+- [ ] `ps/top/free` 能定位进程/内存
+- [ ] 能解释 RSS/VSZ/page cache/swap/OOM
+- [ ] 记录 Linux 操作清单（进程/内存）
+
+### 2026-12-01 周二 · Day 2
+
+- [ ] 能解释 inode/硬链接/软链接
+- [ ] 能用 `df/du/find/xargs`
+- [ ] 能读懂权限并 `chmod`
+- [ ] 跑通 `scripts/disk_report.sh`
+- [ ] 能写 `set -euo pipefail` 脚本
+
+### 2026-12-02 周三 · Day 3
+
+- [ ] 安装 CPU 版 PyTorch
+- [ ] 能解释 shape/dtype/device/broadcast/matmul
+- [ ] 能解释 `view` vs `reshape`
+- [ ] 跑通 `examples/day3_tensor_basics.py`
+
+### 2026-12-03 周四 · Day 4
+
+- [ ] 能解释 `requires_grad/backward/.grad`
+- [ ] 能解释为什么要 `zero_grad`
+- [ ] 能区分 `no_grad`/`detach`
+- [ ] 手写线性回归 loss 下降
+- [ ] 跑通 `examples/day4_autograd.py`
+
+### 2026-12-04 周五 · Day 5
+
+- [ ] 能写自定义 Dataset
+- [ ] 能解释 DataLoader 参数
+- [ ] 知道 2C2G 上 `num_workers=0`
+- [ ] 跑通 `examples/day5_dataset_dataloader.py`
+
+### 2026-12-05 周六 · Day 6
+
+- [ ] 跑通 `project/train_tiny.py`
+- [ ] loss 随 epoch 下降
+- [ ] 能解释 forward/loss/backward/step
+- [ ] `project/tests` 全绿
+
+### 2026-12-06 周日 · Day 7
+
+- [ ] W3 测试全绿
+- [ ] Linux 操作清单自测
+- [ ] README 更新
+- [ ] 打 `v0.3.0` tag
+- [ ] 周总结定稿
+
+---
+
+## 八、W3 出口标准
+
+- [ ] 能解释进程 vs 线程、RSS vs VSZ、page cache、swap、OOM killer
+- [ ] 能用 `ps/top/free/df/du/find/grep/chmod/stat` 排查基本问题
+- [ ] 能写出带 `set -euo pipefail` 的小 shell 脚本
+- [ ] 能解释 Tensor 的 shape/dtype/device/broadcast/matmul
+- [ ] 能解释 `requires_grad/backward/.grad/zero_grad/no_grad/detach`
+- [ ] 能解释 Dataset/DataLoader 的 `batch_size/shuffle/num_workers`
+- [ ] 能在 CPU 上跑通 `project/train_tiny.py`，loss 下降
+- [ ] Linux 操作清单完成
+- [ ] 测试全绿
+
+---
+
+## 九、每周复盘记录
 
 | 周次 | 计划交付 | 实际交付 | 未达标项 | 下周第一件事 |
 |---|---|---|---|---|

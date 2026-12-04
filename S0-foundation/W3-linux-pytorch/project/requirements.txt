@@ -1,0 +1,4 @@
+# 使用 PyTorch 官方 CPU 索引，避免默认 PyPI 的 CUDA 大包。
+# 2C2G 服务器只装 CPU 版。
+--index-url https://download.pytorch.org/whl/cpu
+torch>=2.0

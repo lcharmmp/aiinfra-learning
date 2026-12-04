@@ -1,0 +1,20 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+venv/
+
+# PyTorch 模型权重/检查点
+*.pt
+*.pth
+*.ckpt
+
+# 测试/类型检查缓存
+.pytest_cache/
+.mypy_cache/
+
+# 编辑器
+.vscode/
+.idea/

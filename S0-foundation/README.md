@@ -54,4 +54,6 @@
 
 ## 本阶段目录
 
-- [W1：环境与 Python 基础](./W1-environment-and-python/README.md) ← 当前
+- [W1：环境与 Python 基础](./W1-environment-and-python/README.md)
+- [W2：Python 工程化](./W2-python-engineering/README.md)
+- [W3：Linux + PyTorch 基础](./W3-linux-pytorch/README.md) ← 当前
